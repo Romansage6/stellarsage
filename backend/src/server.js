@@ -81,7 +81,8 @@ app.post('/app/answer', (req, res) => {
   res.json({ ok: true });
 });
 
-const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../app/dist');
+// APP_DIST: built worker app to serve; defaults to the monorepo layout. Missing dir = API only.
+const dist = process.env.APP_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../app/dist');
 app.use(express.static(dist));
 
 app.listen(config.port, () => console.log(`StellarSage backend on :${config.port} contract=${config.contractId}`));

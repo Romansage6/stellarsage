@@ -14,6 +14,18 @@ A synchronous, pay-per-question human-intelligence oracle settled on Stellar/Sor
 | `demo-agent` | Headless scripts: `ask.js` (buyer), `worker-sim.js` (worker), `sponsored-demo.js` (zero-XLM proof) |
 | `e2e` | Headless-browser wallet-connect check |
 
+## Split repositories
+
+This monorepo is the canonical source. The same code is also published as three standalone repos that link to each other:
+
+| Repo | Contains |
+|---|---|
+| [stellarsage-contract](https://github.com/Romansage6/stellarsage-contract) | `Cargo.toml`, `contracts/oracle-escrow` |
+| [stellarsage-backend](https://github.com/Romansage6/stellarsage-backend) | `backend/` (at repo root); set `APP_DIST` to serve the app |
+| [stellarsage-app](https://github.com/Romansage6/stellarsage-app) | `app/`, `demo-agent/`, `e2e/` |
+
+Sync is manual: change it here, copy it to the split repo, test, push.
+
 ## Economics
 
 20% platform fee, 80% split evenly across matching workers, integer-division dust to the platform. For 0.25 USDC and 3 workers: 666,666 stroops each, platform 500,002.
@@ -34,7 +46,7 @@ stellar contract invoke --id <CID> --source <admin> --network testnet -- initial
 
 # backend (also serves app/dist)
 cd app && npm i && npm run build && cd ..
-cd backend && npm i && cp .env.example .env   # fill ORACLE_CONTRACT_ID, PLATFORM_SECRET, PLATFORM_ADDRESS
+cd backend && npm i && cp .env.example .env   # fill ORACLE_CONTRACT_ID, PLATFORM_SECRET, PLATFORM_ADDRESS (APP_DIST optional)
 npm test && npm start
 
 # demo (separate shells)
